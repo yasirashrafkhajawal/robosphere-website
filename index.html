@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RoboSphere provides Robotics, Artificial Intelligence, Coding, STEM Education, Teacher Training, Robotics Lab Setup, STEM Labs, and Atal Tinkering Lab support for schools and students.">
+  <meta property="og:title" content="RoboSphere | Robotics, AI & STEM Education">
+  <meta property="og:description" content="Robotics, Artificial Intelligence, Coding, Teacher Training, Robotics Labs, STEM Labs and ATL Support for Schools.">
+  <meta property="og:image" content="https://robosphere.co.in/images/logo.png">
+  <meta property="og:url" content="https://robosphere.co.in">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RoboSphere">
+  <meta name="twitter:description" content="Empowering Schools through Robotics, AI and STEM Education">
+  <meta name="twitter:image" content="https://robosphere.co.in/images/logo.png">
+  <title>RoboSphere | Robotics, AI, STEM Education &amp; Teacher Training for Schools</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              orange: '#F97316',
+              light: '#EFF6FF',
+              gray: '#F8FAFC',
+              ink: '#0F172A'
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(37, 99, 235, 0.10)',
+            card: '0 12px 32px rgba(15, 23, 42, 0.08)',
+            premium: '0 24px 80px rgba(15, 23, 42, 0.14)',
+            float: '0 20px 45px rgba(37, 99, 235, 0.16)'
+          },
+          backgroundImage: {
+            'hero-glow': 'radial-gradient(circle at top left, rgba(37,99,235,0.16), transparent 34%), radial-gradient(circle at bottom right, rgba(249,115,22,0.14), transparent 28%)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      color: #0f172a;
+      background: radial-gradient(circle at top, rgba(37, 99, 235, 0.06), transparent 32%), linear-gradient(180deg, #ffffff, #f8fbff 45%, #ffffff);
+    }
+    .section-fade { opacity: 0; transform: translateY(34px) scale(0.985); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.22,1,.36,1); }
+    .section-fade.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .grid-pattern {
+      background-image: linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .premium-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.96));
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .premium-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.10), transparent 32%, rgba(249,115,22,0.10));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .premium-card:hover::before { opacity: 1; }
+    .hero-badge { box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08); }
+    .cta-primary { background-image: linear-gradient(135deg, #2563EB, #3B82F6); box-shadow: 0 18px 38px rgba(37, 99, 235, 0.28); }
+    .cta-primary:hover { box-shadow: 0 22px 42px rgba(37, 99, 235, 0.34); }
+    .cta-accent { background-image: linear-gradient(135deg, #F97316, #FB923C); box-shadow: 0 18px 38px rgba(249, 115, 22, 0.22); }
+    .cta-accent:hover { box-shadow: 0 22px 42px rgba(249, 115, 22, 0.30); }
+    .glass-panel { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(255, 255, 255, 0.75); backdrop-filter: blur(18px); }
+    .section-shell { position: relative; overflow: hidden; }
+    .section-shell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0), rgba(37,99,235,0.03), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floating-orb { animation: floatY 5.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-white font-sans antialiased selection:bg-blue-100 selection:text-brand.blue">
+  <header id="navbar" class="sticky top-0 z-50 border-b border-transparent bg-white/75 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3">
+<img
+    src="images/logo.png"
+    alt="RoboSphere Logo"
+    class="h-16 w-16 object-contain"
+/>
+        <div>
+          <p class="text-xl font-bold tracking-tight text-brand.ink">RoboSphere</p>
+          <p class="text-xs font-medium text-slate-500">Building Future Innovators</p>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#home" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">Home</a>
+        <a href="#programs" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">Programs</a>
+        <a href="#school-solutions" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">School Solutions</a>
+        <a href="#teacher-training" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">Teacher Training</a>
+        <a href="#projects" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">Projects</a>
+        <a href="#faq" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">FAQ</a>
+        <a href="#contact" class="text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:text-brand.blue">Contact</a>
+      </nav>
+      <div class="hidden md:block">
+        <a href="#demo" class="cta-accent inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1">Book Free Demo</a>
+      </div>
+      <button id="menuButton" class="inline-flex items-center justify-center rounded-xl border border-slate-200 p-2 text-slate-700 md:hidden" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white md:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6">
+        <a href="#home" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">Home</a>
+        <a href="#programs" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">Programs</a>
+        <a href="#school-solutions" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">School Solutions</a>
+        <a href="#teacher-training" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">Teacher Training</a>
+        <a href="#projects" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">Projects</a>
+        <a href="#faq" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">FAQ</a>
+        <a href="#contact" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand.blue">Contact</a>
+        <a href="#demo" class="cta-accent mt-2 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-1">Book Free Demo</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-brand.light via-white to-white bg-hero-glow">
+      <div class="grid-pattern absolute inset-0 opacity-50"></div>
+      <div class="absolute left-[10%] top-24 h-24 w-24 rounded-full bg-blue-200/50 blur-3xl floating-orb"></div>
+      <div class="absolute right-[14%] top-36 h-28 w-28 rounded-full bg-orange-200/40 blur-3xl floating-orb" style="animation-delay:1.2s;"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-28">
+        <div class="section-fade">
+          <div class="hero-badge inline-flex items-center rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-sm font-semibold text-brand.blue backdrop-blur-sm">Jammu &amp; Kashmir's partner for robotics, AI, STEM, and school innovation</div>
+          <h1 class="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-brand.ink sm:text-5xl lg:text-[4.2rem]">Empowering the Next Generation of Innovators</h1>
+          <p class="mt-7 max-w-3xl text-lg leading-8 text-slate-600 lg:text-xl">RoboSphere helps students, teachers, and schools embrace the future through Robotics, Artificial Intelligence, Coding, STEM Education, Innovation Labs, and hands-on project-based learning.</p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#demo" class="cta-primary inline-flex items-center justify-center rounded-full px-8 py-4 text-base font-semibold text-white transition duration-300 hover:-translate-y-1">Book Free Demo</a>
+            <a href="#programs" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white/90 px-8 py-4 text-base font-semibold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand.blue hover:text-brand.blue hover:shadow-card">Explore Programs</a>
+          </div>
+          <p class="mt-5 text-sm font-medium text-slate-500">Partnering with schools to build future-ready learning ecosystems.</p>
+         <div class="mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+
+  <div class="premium-card rounded-3xl p-5 shadow-card">
+    <p class="text-xl font-bold text-brand.blue">
+      Students
+    </p>
+    <p class="mt-2 text-sm font-medium text-slate-600">
+      Robotics • AI • Coding
+    </p>
+  </div>
+
+  <div class="premium-card rounded-3xl p-5 shadow-card">
+    <p class="text-xl font-bold text-brand.orange">
+      Teachers
+    </p>
+    <p class="mt-2 text-sm font-medium text-slate-600">
+      Training & Capacity Building
+    </p>
+  </div>
+
+  <div class="premium-card rounded-3xl p-5 shadow-card">
+    <p class="text-xl font-bold text-brand.blue">
+      Schools
+    </p>
+    <p class="mt-2 text-sm font-medium text-slate-600">
+      Labs • ATL • STEM Programs
+    </p>
+  </div>
+  </div>
+
+</div>
+        <div class="section-fade">
+          <div class="relative mx-auto max-w-xl">
+            <div class="absolute -left-6 top-10 h-24 w-24 rounded-full bg-orange-100 blur-2xl floating-orb"></div>
+            <div class="absolute -right-6 bottom-6 h-24 w-24 rounded-full bg-blue-100 blur-2xl floating-orb" style="animation-delay:0.8s;"></div>
+            <div class="glass-panel relative overflow-hidden rounded-[36px] p-6 shadow-premium">
+              <div class="rounded-[30px] bg-gradient-to-br from-sky-50 via-white to-orange-50 p-6 lg:p-7">
+                <div class="flex items-center justify-between">
+                  <div class="rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand.blue shadow-sm">RoboSphere Lab</div>
+                  <div class="rounded-full bg-brand.orange/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand.orange">Live Project Class</div>
+                </div>
+                <div class="mt-8 grid gap-5 md:grid-cols-[1fr_1fr]">
+                  <div class="premium-card overflow-hidden rounded-[28px] shadow-card relative">
+                    
+                  <div class="mt-6 overflow-hidden rounded-2xl">
+
+                     <img src="images/teaching-1.png" alt="Students learning robotics at RoboSphere" class="h-[380px] w-full object-cover"/>
+
+            <div class="absolute bottom-4 left-4 rounded-xl bg-white/90 px-4 py-2 backdrop-blur-sm shadow-md">
+              <p class="text-sm font-semibold text-brand.blue"> Hands-on Robotics Learning</p>
+            </div>
+                  </div>
+                  </div>
+                  <div>
+  <div class="rounded-[28px] bg-blue-600 p-6 text-white shadow-float">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-white">
+  Weekly Focus
+</p>
+
+<p class="mt-4 text-xl font-semibold leading-relaxed text-white">
+  Build, test, and learn through guided robotics missions.
+</p>
+
+<ul class="mt-5 space-y-2 text-sm text-white">
+  <li>✓ Hands-on Robotics Projects</li>
+  <li>✓ Coding & AI Fundamentals</li>
+  <li>✓ STEM Exploration</li>
+  <li>✓ Problem Solving Skills</li>
+</ul>
+
+<div class="mt-6 rounded-xl bg-white/10 p-3 text-sm text-white">
+  Weekly Challenge: Build and program a simple obstacle-avoiding robot.
+</div>
+  </div>
+</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="section-shell bg-brand.gray py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Programs</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Our Programs at RoboSphere</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">Structured robotics, AI, coding, and STEM pathways designed to grow from early curiosity to confident real-world innovation.</p>
+        </div>
+        <div class="mt-16 grid gap-8 lg:grid-cols-3">
+          <article class="section-fade premium-card group flex h-full flex-col rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-3 hover:shadow-premium">
+            <div class="flex h-16 w-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-blue-600 to-sky-400 text-lg font-bold text-white shadow-float">FUN</div>
+            <p class="mt-7 text-sm font-semibold uppercase tracking-[0.24em] text-brand.blue">KG - Grade 2</p>
+            <h3 class="mt-3 text-[1.7rem] font-bold leading-tight text-brand.ink">Early Explorers Program</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">A joyful foundational pathway that introduces young learners to robotics concepts, logical thinking, creativity, and guided STEM exploration through age-appropriate hands-on experiences.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Creativity and imagination</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Logical thinking</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Robotics concepts and STEM exploration</span></li>
+            </ul>
+            <a href="#demo" class="cta-primary mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1">Book Free Demo</a>
+          </article>
+          <article class="section-fade premium-card group relative flex h-full flex-col rounded-[32px] border-2 border-blue-200 p-8 shadow-premium transition duration-500 hover:-translate-y-3">
+            <div class="absolute right-6 top-6 rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand.orange">Most Popular</div>
+            <div class="flex h-16 w-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-brand.orange to-amber-400 text-lg font-bold text-white shadow-lg shadow-orange-200">IDEA</div>
+            <p class="mt-7 text-sm font-semibold uppercase tracking-[0.24em] text-brand.orange">Grade 3 - Grade 6</p>
+            <h3 class="mt-3 text-[1.7rem] font-bold leading-tight text-brand.ink">Young Innovators Program</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">A strong bridge into applied innovation where students learn coding, robotics, electronics, and AI awareness through progressively challenging project-based learning.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Block coding</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Robotics projects and electronics basics</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>AI awareness</span></li>
+            </ul>
+            <a href="#demo" class="cta-accent mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1">Book Free Demo</a>
+          </article>
+          <article class="section-fade premium-card group flex h-full flex-col rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-3 hover:shadow-premium">
+            <div class="flex h-16 w-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-slate-900 to-brand.blue text-lg font-bold text-white shadow-float">LAB</div>
+            <p class="mt-7 text-sm font-semibold uppercase tracking-[0.24em] text-brand.blue">Grade 7 onwards</p>
+            <h3 class="mt-3 text-[1.7rem] font-bold leading-tight text-brand.ink">Future Engineers Program</h3>
+            <p class="mt-4 text-base leading-8 text-slate-600">An advanced pathway for future engineers to work with Arduino, sensors, automation, AI fundamentals, and practical engineering projects with real-world relevance.</p>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Arduino and sensors</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Automation and AI fundamentals</span></li>
+              <li class="flex items-start gap-3"><span class="mt-1 text-brand.orange">&bull;</span><span>Real-world engineering projects</span></li>
+            </ul>
+            <a href="#demo" class="cta-primary mt-8 inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1">Book Free Demo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="school-solutions" class="py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">School Solutions</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">School Solutions</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">Comprehensive Robotics, AI, and STEM solutions for schools.</p>
+        </div>
+        <div class="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+          <article class="section-fade premium-card rounded-[30px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="overflow-hidden rounded-2xl">
+              <img src="images/robotics_lab_setup.png" alt="Robotics Lab Setup" class="w-full h-48 object-cover rounded-2xl"/>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold text-brand.ink">Robotics Lab Setup</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Design and setup of robotics laboratories with age-appropriate equipment, curriculum support, and implementation guidance.</p>
+          </article>
+          <article class="section-fade premium-card rounded-[30px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="overflow-hidden rounded-2xl">
+              <img src="images/stem_lab_setup.png" alt="STEM Lab Setup" class="w-full h-48 object-cover rounded-2xl"/>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold text-brand.ink">STEM Lab Setup</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Modern STEM environments that promote experimentation, creativity, innovation, and problem-solving.</p>
+          </article>
+          <article class="section-fade premium-card rounded-[30px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="overflow-hidden rounded-2xl">
+              <img src="images/atl_lab_support.png" alt="Atal Tinkering Lab" class="w-full h-48 object-cover rounded-2xl" />
+            </div>
+            <h3 class="mt-6 text-xl font-semibold text-brand.ink">Atal Tinkering Lab Support</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Support for ATL implementation, activity planning, project mentoring, innovation programs, and competitions.</p>
+          </article>
+          <article class="section-fade premium-card rounded-[30px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="overflow-hidden rounded-2xl">
+              <img src="images/school_robotics_program.png" alt="School Robotics Program" class="w-full h-48 object-cover rounded-2xl"/>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold text-brand.ink">School Robotics Programs</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Year-long robotics, coding, AI, and STEM programs delivered directly within schools.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="teacher-training" class="section-shell bg-brand.gray py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Teacher Training</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Teacher Training &amp; Capacity Building</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">Empowering educators with the skills and confidence to teach Robotics, Artificial Intelligence, Coding, and STEM effectively.</p>
+          <div class="mt-12 overflow-hidden rounded-[32px] shadow-card"><img src="images/teacher_training.png" alt="Teacher Training Workshop" class="w-full h-[380px] object-cover"/></div>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Robotics Teacher Training</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">AI Literacy for Teachers</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Arduino &amp; Electronics Workshops</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">STEM Teaching Methodologies</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">ATL Mentor Development</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Practical Classroom Implementation</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Why RoboSphere</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Why Choose RoboSphere</h2>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-sm font-bold text-white shadow-float">LAB</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">Hands-on Learning</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Students learn by building, testing, and applying concepts through practical project-based experiences.</p>
+          </div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand.orange to-amber-400 text-xs font-bold text-white shadow-lg shadow-orange-200">SKL</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">Industry-Relevant Skills</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Programs are designed around robotics, AI, coding, electronics, and innovation skills that matter for the future.</p>
+          </div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 text-xs font-bold text-white shadow-float">MEN</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">Expert Mentors</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Our mentors bring structured guidance, practical exposure, and learner-focused instruction.</p>
+          </div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-brand.blue text-xs font-bold text-white shadow-float">SML</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">Small Batch Sizes</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Smaller groups support better interaction, stronger confidence, and focused mentoring.</p>
+          </div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-xs font-bold text-white shadow-float">CUR</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">Innovation-Focused Curriculum</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Learners progress through structured pathways that encourage creativity, design thinking, and problem-solving.</p>
+          </div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-red-400 text-xs font-bold text-white shadow-lg shadow-orange-200">SCH</div>
+            <h3 class="mt-5 text-xl font-semibold text-brand.ink">School Partnership Support</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">We work closely with schools, principals, teachers, and ATL coordinators for long-term implementation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell bg-brand.gray py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">School Partnerships</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Why Schools Choose RoboSphere</h2>
+        <div class="mt-12 overflow-hidden rounded-[32px] shadow-card">
+          <img src="images/why_schools_choose.png" alt="School Partnership" class="w-full h-[420px] object-cover"/>
+        </div>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">End-to-End Implementation</h3><p class="mt-3 text-sm leading-7 text-slate-600">From setup to execution, we help schools launch and sustain innovation-driven learning programs.</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">Teacher Capacity Building</h3><p class="mt-3 text-sm leading-7 text-slate-600">Training programs equip teachers with the confidence to teach robotics, coding, and STEM effectively.</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">Structured Curriculum</h3><p class="mt-3 text-sm leading-7 text-slate-600">Age-appropriate, progressive learning pathways make implementation easier and outcomes clearer.</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">Innovation Ecosystem Support</h3><p class="mt-3 text-sm leading-7 text-slate-600">We help schools build cultures of design thinking, innovation, and student-led experimentation.</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">Practical Project-Based Learning</h3><p class="mt-3 text-sm leading-7 text-slate-600">Students learn through real builds, working models, and challenge-driven classroom experiences.</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><h3 class="text-xl font-semibold text-brand.ink">Affordable and Scalable Programs</h3><p class="mt-3 text-sm leading-7 text-slate-600">Solutions are designed to scale for different school sizes, budgets, and implementation goals.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-shell bg-brand.gray py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Student Projects</p>
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Projects Built by RoboSphere Students</h2>
+          </div>
+          <a href="#demo" class="inline-flex items-center rounded-full border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand.blue hover:text-brand.blue hover:shadow-card">Start with a demo class</a>
+        </div>
+        <div class="mb-12 overflow-hidden rounded-[32px] shadow-card">
+          <img src="images/students_building_projects.png" alt="Students Building Projects" class="w-full h-[450px] object-cover"/>
+        </div>
+        <div class="mt-16 grid gap-10 lg:grid-cols-3">
+          <article class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-3 hover:shadow-premium">
+            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-brand.orange">Beginner Projects</p>
+            <ul class="mt-6 space-y-4">
+              <li class="rounded-2xl bg-blue-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Line Following Robot</li>
+              <li class="rounded-2xl bg-blue-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Obstacle Avoidance Robot</li>
+              <li class="rounded-2xl bg-blue-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Smart Traffic Light</li>
+            </ul>
+          </article>
+          <article class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-3 hover:shadow-premium">
+            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-brand.orange">Intermediate Projects</p>
+            <ul class="mt-6 space-y-4">
+              <li class="rounded-2xl bg-orange-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Smart Home Automation</li>
+              <li class="rounded-2xl bg-orange-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Weather Monitoring System</li>
+              <li class="rounded-2xl bg-orange-50/80 px-4 py-4 text-base font-semibold text-brand.ink">Voice Controlled Robot</li>
+            </ul>
+          </article>
+          <article class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-3 hover:shadow-premium">
+            <p class="text-sm font-semibold uppercase tracking-[0.24em] text-brand.orange">Advanced Projects</p>
+            <ul class="mt-6 space-y-4">
+              <li class="rounded-2xl bg-slate-100 px-4 py-4 text-base font-semibold text-brand.ink">AI Vision Projects</li>
+              <li class="rounded-2xl bg-slate-100 px-4 py-4 text-base font-semibold text-brand.ink">IoT Monitoring Systems</li>
+              <li class="rounded-2xl bg-slate-100 px-4 py-4 text-base font-semibold text-brand.ink">Autonomous Robotics</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">ATL &amp; Innovation</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">ATL &amp; Innovation Programs</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">Helping schools foster creativity, innovation, design thinking, and problem-solving.</p>
+          <div class="mt-12 overflow-hidden rounded-[32px] shadow-card">
+          <img src="images/atl_innovation_program.png" alt="ATL Innovation Program" class="w-full h-[380px] object-cover"/>
+          </div>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Design Thinking Workshops</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Innovation Challenges</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Robotics Competitions</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Hackathons</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Student Project Exhibitions</p></div>
+          <div class="section-fade premium-card rounded-[28px] p-7 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-lg font-semibold text-brand.ink">Innovation Mentorship</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell bg-brand.gray py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Impact</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Preparing Students for Tomorrow</h2>
+        </div>
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="section-fade premium-card rounded-[30px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-4xl font-extrabold text-brand.blue">1000+</p><p class="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Future Innovators</p></div>
+          <div class="section-fade premium-card rounded-[30px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-4xl font-extrabold text-brand.orange">100+</p><p class="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Projects Built</p></div>
+          <div class="section-fade premium-card rounded-[30px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-4xl font-extrabold text-brand.blue">20+</p><p class="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">School Workshops</p></div>
+          <div class="section-fade premium-card rounded-[30px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft"><p class="text-4xl font-extrabold text-brand.orange">10+</p><p class="mt-3 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Training Programs</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">Testimonials</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">What Parents Say About RoboSphere</h2>
+        </div>
+        <div class="mt-16 grid gap-8 lg:grid-cols-3">
+          <figure class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="text-5xl leading-none text-brand.orange">&ldquo;</div>
+            <blockquote class="mt-5 text-lg leading-8 text-slate-700">RoboSphere helped my child move from curiosity to confidence. The hands-on approach and project exposure made robotics feel real and exciting.</blockquote>
+            <figcaption class="mt-6 text-sm font-semibold text-brand.blue">Ayesha Khan, Parent</figcaption>
+          </figure>
+          <figure class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="text-5xl leading-none text-brand.orange">&ldquo;</div>
+            <blockquote class="mt-5 text-lg leading-8 text-slate-700">The training structure is practical and classroom-friendly. Students stay engaged, and teachers receive strong support throughout implementation.</blockquote>
+            <figcaption class="mt-6 text-sm font-semibold text-brand.blue">Ritika Sharma, School Teacher</figcaption>
+          </figure>
+          <figure class="section-fade premium-card rounded-[32px] p-8 shadow-card transition duration-500 hover:-translate-y-2 hover:shadow-soft">
+            <div class="text-5xl leading-none text-brand.orange">&ldquo;</div>
+            <blockquote class="mt-5 text-lg leading-8 text-slate-700">RoboSphere brought a structured innovation program to our school with clear execution, teacher development, and measurable student participation.</blockquote>
+            <figcaption class="mt-6 text-sm font-semibold text-brand.blue">Imran Bhat, School Administrator</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="relative overflow-hidden bg-blue-700 py-24 text-white sm:py-28">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(249,115,22,0.18),transparent_28%)]"></div>
+      <div class="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.95fr] lg:px-8">
+        <div class="section-fade">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-blue-100">Book Free Demo</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Experience Robotics, AI & STEM Learning First-Hand</h2>
+          <p class="mt-5 max-w-xl text-lg leading-8 text-blue-50">See how RoboSphere makes robotics and coding exciting, approachable, and meaningful for school students.</p>
+          <div class="mt-10 space-y-4">
+
+  <div class="flex items-center gap-3">
+    <span class="text-xl">✓</span>
+    <span>No prior coding experience required</span>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <span class="text-xl">✓</span>
+    <span>Age-appropriate learning pathways</span>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <span class="text-xl">✓</span>
+    <span>Hands-on project-based learning approach</span>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <span class="text-xl">✓</span>
+    <span>Suitable for students, schools, and teachers</span>
+  </div>
+
+</div>
+        </div>
+        <div class="section-fade glass-panel rounded-[34px] p-8 text-slate-900 shadow-premium">
+          <form action="https://formspree.io/f/mykajdoz" method="POST" class="space-y-5" >
+            <input type="hidden" name="_next" value="https://robosphere.co.in/thank-you.html">
+            <input type="hidden" name="_subject" value="New RoboSphere Demo Request"/>
+            <div>
+              <label for="parentName" class="mb-2 block text-sm font-semibold text-slate-700"> Name</label>
+              <input id="parentName" name="parent_name" type="text" placeholder="Enter  name" required class="w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-brand.blue focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div>
+              <label for="inquiryType" class="mb-2 block text-sm font-semibold text-slate-700"> Inquiry Type </label>
+                <select id="inquiryType" name="inquiry_type" required class="w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-brand.blue focus:ring-4 focus:ring-blue-100">
+                  <option value="">Select inquiry type</option>
+                  <option>Student Demo</option>
+                  <option>School Partnership</option>
+                  <option>Teacher Training</option>
+                  <option>STEM Lab Setup</option>
+                  <option>ATL Support</option>
+                </select>
+            </div>
+            <div>
+              <label for="grade" class="mb-2 block text-sm font-semibold text-slate-700">Student Grade (if applicable)</label>
+              <select id="grade" name="child_grade" required class="w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-brand.blue focus:ring-4 focus:ring-blue-100">
+                <option>KG</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+              </select>
+            </div>
+            <div>
+              <label for="phone" class="mb-2 block text-sm font-semibold text-slate-700">Phone Number</label>
+              <input id="phone" name="phone_number" type="tel" placeholder="Enter phone number" required class="w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-brand.blue focus:ring-4 focus:ring-blue-100">
+            </div>
+            <div>
+              <label for="email" class="mb-2 block text-sm font-semibold text-slate-700"> Email Address </label>
+              <input id="email" name="email" type="email" placeholder="Enter email address" required class="w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-brand.blue focus:ring-4 focus:ring-blue-100">
+            </div>
+            <button type="submit" class="cta-accent w-full rounded-full px-6 py-3.5 text-base font-semibold text-white transition duration-300 hover:-translate-y-1">Request Free Consultation</button>
+            <p class="text-center text-sm text-slate-500">No prior coding experience required</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="py-24 sm:py-28">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="section-fade mx-auto max-w-3xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">FAQ</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl lg:text-5xl">Frequently Asked Questions</h2>
+        </div>
+        <div class="mt-14 space-y-4">
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">What age groups do you serve?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">RoboSphere serves learners from KG to Grade 10 through age-appropriate robotics, AI, coding, and STEM pathways.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Do students need prior coding knowledge?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">No, RoboSphere starts from basics.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Can RoboSphere conduct programs inside schools?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Yes, RoboSphere delivers robotics, coding, AI, and STEM programs directly within schools through structured partnerships.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Do you provide robotics lab setup services?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Yes, we support robotics lab setup with equipment planning, curriculum guidance, and implementation support.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Do you support Atal Tinkering Labs?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Yes, RoboSphere supports ATL planning, activity design, project mentoring, competitions, and innovation programs.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Do you provide teacher training?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Yes, we offer teacher training in robotics, AI literacy, Arduino, electronics, STEM methodology, and classroom implementation.</p>
+          </details>
+          <details class="section-fade premium-card rounded-[28px] p-6 shadow-card transition duration-300 hover:shadow-soft">
+            <summary class="cursor-pointer list-none text-lg font-semibold text-brand.ink">Is a demo session available?</summary>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Yes, RoboSphere offers demo sessions for parents, students, teachers, and school management teams.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="relative overflow-hidden bg-slate-950 text-slate-300">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.20),transparent_20%),radial-gradient(circle_at_bottom_right,rgba(249,115,22,0.14),transparent_20%)]"></div>
+    <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div class="section-fade">
+        <div class="flex items-center gap-3">
+          <img
+    src="images/logo.png"
+    alt="RoboSphere Logo"
+    class="h-14 w-14 object-contain"
+/>
+          <div>
+            <p class="text-xl font-bold text-white">RoboSphere</p>
+            <p class="text-sm text-slate-400">Building Future Innovators</p>
+          </div>
+        </div>
+        <p class="mt-5 max-w-md text-sm leading-7 text-slate-400">RoboSphere is a STEM education and school innovation company providing Robotics, Artificial Intelligence, Coding, Teacher Training, STEM Lab Setup, and Atal Tinkering Lab support programs for schools and students.</p>
+      </div>
+      <div class="section-fade">
+        <h3 class="text-lg font-semibold text-white">Quick Links</h3>
+        <div class="mt-5 space-y-3 text-sm">
+          <a href="#home" class="block transition duration-300 hover:translate-x-1 hover:text-white">Home</a>
+          <a href="#programs" class="block transition duration-300 hover:translate-x-1 hover:text-white">Programs</a>
+          <a href="#school-solutions" class="block transition duration-300 hover:translate-x-1 hover:text-white">School Solutions</a>
+          <a href="#teacher-training" class="block transition duration-300 hover:translate-x-1 hover:text-white">Teacher Training</a>
+          <a href="#projects" class="block transition duration-300 hover:translate-x-1 hover:text-white">Projects</a>
+          <a href="#faq" class="block transition duration-300 hover:translate-x-1 hover:text-white">FAQ</a>
+        </div>
+      </div>
+      <div class="section-fade">
+        <h3 class="text-lg font-semibold text-white">Services</h3>
+        <div class="mt-5 space-y-3 text-sm">
+          <p>Robotics Training</p>
+          <p>AI Training</p>
+          <p>Coding Programs</p>
+          <p>Teacher Training</p>
+          <p>STEM Lab Setup</p>
+          <p>ATL Support</p>
+        </div>
+      </div>
+      <div class="section-fade">
+        <h3 class="text-lg font-semibold text-white">Contact</h3>
+        <div class="mt-5 space-y-3 text-sm text-slate-400">
+          <a  href="https://wa.me/919682511412"  target="_blank"  class="hover:text-brand.orange">WhatsApp Business +91 96825 11412</a>
+          <p>Email: robosphere5@gmail.com</p>
+          <p>Address: Jammu &amp; Kashmir, India</p>
+          <div class="pt-3 text-sm">
+            <p class="font-semibold text-white">Social</p>
+            <div class="mt-3 space-y-2">
+              <a href="https://www.linkedin.com/company/robosphere-india" class="block transition duration-300 hover:translate-x-1 hover:text-white">LinkedIn</a>
+              <a href="#" class="block transition duration-300 hover:translate-x-1 hover:text-white">Facebook</a>
+              <a href="#" class="block transition duration-300 hover:translate-x-1 hover:text-white">Instagram</a>
+              <a href="#" class="block transition duration-300 hover:translate-x-1 hover:text-white">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <p>&copy; 2026 RoboSphere. All rights reserved.</p>
+        <p>Made for modern robotics education.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a
+  href="https://wa.me/919682511412?text=Hello%20RoboSphere,%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more%20about%20your%20Robotics,%20AI,%20STEM%20Education,%20Teacher%20Training,%20and%20School%20Programs."
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-[#25D366] px-5 py-3 text-white shadow-lg transition hover:scale-105 hover:shadow-xl"
+>
+  <!-- WhatsApp Icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.48 0 .12 5.36.12 11.95c0 2.11.55 4.17 1.59 5.98L0 24l6.24-1.64a11.9 11.9 0 005.83 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.18-3.51-8.42z"/>
+  </svg>
+
+  <span class="font-semibold">WhatsApp Us</span>
+</a>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+
+    if (menuButton && mobileMenu) {
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuButton.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!navbar) return;
+      if (window.scrollY > 12) {
+        navbar.classList.add('shadow-sm', 'border-slate-200');
+      } else {
+        navbar.classList.remove('shadow-sm', 'border-slate-200');
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -48px 0px'
+      });
+
+      document.querySelectorAll('.section-fade').forEach((element) => {
+        observer.observe(element);
+      });
+    } else {
+      document.querySelectorAll('.section-fade').forEach((element) => {
+        element.classList.add('visible');
+      });
+    }
+  </script>
+</body>
+</html>
