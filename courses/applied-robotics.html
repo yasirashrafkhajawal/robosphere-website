@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="RoboSphere Applied Robotics Level 2 is a structured 12-lesson hands-on robotics course where students build robot cars, line followers, obstacle-detection systems, servo barriers and Bluetooth-controlled robots."
+  >
+
+  <meta
+    name="keywords"
+    content="Applied Robotics course, RoboSphere Level 2, robotics course Srinagar, Arduino robot car, line follower robot, ultrasonic sensor robotics, Bluetooth robot, robotics education Kashmir"
+  >
+
+  <meta name="author" content="RoboSphere">
+
+  <link rel="canonical" href="https://robosphere.co.in/courses/applied-robotics.html">
+
+  <meta property="og:title" content="Applied Robotics – Level 2 | RoboSphere">
+
+  <meta
+    property="og:description"
+    content="Build, program and control complete robotic systems through 12 structured hands-on lessons."
+  >
+
+  <meta property="og:type" content="website">
+
+  <meta
+    property="og:url"
+    content="https://robosphere.co.in/courses/applied-robotics.html"
+  >
+
+  <title>Applied Robotics – Level 2 | RoboSphere</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    window.tailwind = window.tailwind || {};
+
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              orange: '#F97316',
+              light: '#EFF6FF',
+              gray: '#F8FAFC',
+              ink: '#0F172A'
+            }
+          },
+
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif']
+          },
+
+          boxShadow: {
+            soft: '0 18px 45px rgba(37, 99, 235, 0.10)',
+            card: '0 12px 32px rgba(15, 23, 42, 0.08)',
+            premium: '0 24px 80px rgba(15, 23, 42, 0.14)',
+            float: '0 20px 45px rgba(37, 99, 235, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .premium-card {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.98),
+          rgba(248,250,252,0.96)
+        );
+      border: 1px solid rgba(226,232,240,0.9);
+    }
+
+    .section-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-fade {
+      opacity: 0;
+      transform: translateY(22px);
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.24);
+    }
+
+    .cta-accent {
+      background: linear-gradient(135deg, #F97316, #FB923C);
+      box-shadow: 0 15px 35px rgba(249, 115, 22, 0.25);
+    }
+
+    .lesson-card {
+      background: rgba(255,255,255,0.98);
+      border: 1px solid rgba(226,232,240,0.95);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(249,115,22,0.30);
+      box-shadow: 0 18px 45px rgba(15,23,42,0.09);
+    }
+
+  </style>
+
+</head>
+
+
+<body class="bg-white font-sans text-slate-900 antialiased">
+
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+      <a href="../index.html" class="flex items-center gap-3">
+
+        <img
+          src="../images/logo.png"
+          alt="RoboSphere logo"
+          class="h-11 w-11 object-contain sm:h-12 sm:w-12"
+        >
+
+        <div>
+
+          <div class="text-lg font-bold leading-none text-brand.ink">
+            RoboSphere
+          </div>
+
+          <div class="mt-1 text-[10px] text-slate-500">
+            Building Future Innovators
+          </div>
+
+        </div>
+
+      </a>
+
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-700 lg:flex">
+
+        <a href="../index.html" class="transition hover:text-brand.blue">
+          Home
+        </a>
+
+        <a href="../index.html#programs" class="transition hover:text-brand.blue">
+          Programs
+        </a>
+
+        <a href="../index.html#school-solutions" class="transition hover:text-brand.blue">
+          School Solutions
+        </a>
+
+        <a href="../index.html#teacher-training" class="transition hover:text-brand.blue">
+          Teacher Training
+        </a>
+
+        <a href="../index.html#projects" class="transition hover:text-brand.blue">
+          Projects
+        </a>
+
+        <a href="../index.html#faq" class="transition hover:text-brand.blue">
+          FAQ
+        </a>
+
+        <a href="../index.html#contact" class="transition hover:text-brand.blue">
+          Contact
+        </a>
+
+      </nav>
+
+
+      <a
+        href="../index.html#demo"
+        class="cta-accent rounded-full px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1"
+      >
+        Book Free Demo
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- HERO -->
+  <section class="section-shell hero-grid bg-gradient-to-br from-orange-50/50 via-white to-blue-50 py-20 sm:py-24 lg:py-28">
+
+    <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
+
+      <div class="section-fade">
+
+        <div class="inline-flex items-center gap-2 rounded-full border border-orange-100 bg-white px-4 py-2 text-xs font-semibold text-brand.orange shadow-sm">
+
+          <span>LEVEL 2</span>
+
+          <span class="text-slate-300">•</span>
+
+          <span>APPLIED ROBOTICS</span>
+
+        </div>
+
+
+        <h1 class="mt-7 max-w-3xl text-4xl font-extrabold tracking-tight text-brand.ink sm:text-5xl lg:text-6xl">
+
+          Build.
+          <span class="text-brand.orange">Move.</span>
+          Sense.
+          <span class="text-brand.blue">Control.</span>
+
+        </h1>
+
+
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+
+          Move from individual components to designing, building and programming
+          complete robotic systems that can sense their environment,
+          make decisions and perform real-world tasks.
+
+        </p>
+
+
+        <div class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            ✓ 12 Structured Lessons
+          </span>
+
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            ✓ Robot Cars
+          </span>
+
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            ✓ Autonomous Navigation
+          </span>
+
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            ✓ Bluetooth Control
+          </span>
+
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+            ✓ Hands-on Projects
+          </span>
+
+        </div>
+
+
+        <div class="mt-10 flex flex-wrap gap-4">
+
+          <a
+            href="../index.html#demo"
+            class="cta-primary rounded-full px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1"
+          >
+            Book Free Demo
+          </a>
+
+          <a
+            href="#curriculum"
+            class="rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-card"
+          >
+            View Curriculum ↓
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="section-fade">
+
+        <div class="premium-card rounded-[36px] p-7 shadow-premium">
+
+          <div class="rounded-[28px] bg-gradient-to-br from-orange-500 to-orange-600 p-8 text-white">
+
+            <p class="text-xs font-semibold uppercase tracking-[0.26em] text-orange-100">
+              Level 2 Focus
+            </p>
+
+            <h2 class="mt-4 text-3xl font-bold">
+              From Components to Complete Robots
+            </h2>
+
+            <p class="mt-4 leading-7 text-orange-50">
+
+              Students combine motors, sensors, programming and control
+              to create robotic systems that move and respond intelligently.
+
+            </p>
+
+
+            <div class="mt-8 grid grid-cols-3 gap-3">
+
+              <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+
+                <div class="text-2xl">⚙️</div>
+
+                <div class="mt-2 text-sm font-semibold">
+                  MOVE
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+
+                <div class="text-2xl">👁</div>
+
+                <div class="mt-2 text-sm font-semibold">
+                  SENSE
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+
+                <div class="text-2xl">🎮</div>
+
+                <div class="mt-2 text-sm font-semibold">
+                  CONTROL
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="grid gap-4 p-4 pt-7 sm:grid-cols-3">
+
+            <div>
+
+              <p class="text-2xl font-bold text-brand.ink">
+                12
+              </p>
+
+              <p class="mt-1 text-xs text-slate-500">
+                Sessions
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <p class="text-2xl font-bold text-brand.ink">
+                60
+              </p>
+
+              <p class="mt-1 text-xs text-slate-500">
+                Minutes each
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <p class="text-2xl font-bold text-brand.ink">
+                Hands-on
+              </p>
+
+              <p class="mt-1 text-xs text-slate-500">
+                Robot building
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHAT STUDENTS GAIN -->
+  <section class="section-shell bg-white py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">
+          Learning Outcomes
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          What Students Gain
+        </h2>
+
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+          Students advance from controlling individual components to building
+          integrated robotic systems capable of movement, sensing and autonomous behaviour.
+        </p>
+
+      </div>
+
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">🚗</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            Robotic Motion
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Understand motors, motor drivers and how robots move with precision.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">👁</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            Sensor-Based Decisions
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Use IR and ultrasonic sensing to help robots understand their environment.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">🛣️</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            Autonomous Navigation
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Build robots that follow tracks and respond to changing conditions.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">🚧</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            Servo Mechanisms
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Create moving barriers and controlled mechanical actions.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">📱</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            Wireless Control
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Control robotic systems remotely using Bluetooth.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+
+          <div class="text-3xl">🧩</div>
+
+          <h3 class="mt-5 text-xl font-bold text-brand.ink">
+            System Integration
+          </h3>
+
+          <p class="mt-3 leading-7 text-slate-600">
+            Combine motion, sensors, control and automation into complete projects.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LEARNING JOURNEY -->
+  <section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+          The Student Journey
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          From Movement to Intelligent Robotic Systems
+        </h2>
+
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+          Each milestone introduces a new capability until students are able
+          to combine everything into a complete robotic solution.
+        </p>
+
+      </div>
+
+
+      <div class="section-fade mt-12 overflow-hidden rounded-[34px] border border-slate-200 bg-white p-3 shadow-premium sm:p-5">
+
+        <img
+          src="../images/robosphere_level_2_learning_journey.png"
+          alt="RoboSphere Applied Robotics Level 2 learning journey from motors and robot building through sensing, navigation, Bluetooth control and system integration."
+          class="h-auto w-full rounded-[24px]"
+          loading="lazy"
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CURRICULUM -->
+  <section id="curriculum" class="section-shell bg-white py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">
+          Course Curriculum
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          12 Structured Lessons
+        </h2>
+
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+          A progressive journey from motor control to complete autonomous
+          and wirelessly controlled robotic systems.
+        </p>
+
+      </div>
+
+
+      <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 01
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Make It Move!
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Motors &amp; Motor Drivers
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 02
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Build Your First Robot Car
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Assemble the chassis, motors and controller.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 03
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Code the Moves!
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Forward, reverse and turning movements.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 04
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Can Your Robot See the Line?
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Explore IR sensing and line detection.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 05
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Follow the Track!
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Build a complete line follower robot.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 06
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Make It Smarter!
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Line Follower Challenge
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 07
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            How Far Is It?
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Ultrasonic sensor and distance measurement.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 08
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Smart Parking
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Apply distance sensing to a practical parking system.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 09
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Servo Barrier
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Combine sensing with controlled servo movement.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 10
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Bluetooth Control
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Drive and control the robot wirelessly.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.orange">
+            Lesson 11
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Smart City Mini-Project
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Combine multiple robotic concepts in a practical system.
+          </p>
+
+        </article>
+
+
+        <article class="lesson-card section-fade rounded-[26px] p-6">
+
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+            Lesson 12
+          </p>
+
+          <h3 class="mt-3 text-xl font-bold text-brand.ink">
+            Grand Challenge
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Test, improve, demonstrate and showcase the final robot.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROGRESSION -->
+  <section class="section-shell bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 py-16 text-white">
+
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+
+      <div class="section-fade">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-orange-100">
+          The Key Progression
+        </p>
+
+
+        <div class="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            MOVE
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            BUILD
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            SENSE
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            NAVIGATE
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            CONTROL
+          </div>
+
+          <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+            INTEGRATE
+          </div>
+
+        </div>
+
+
+        <p class="mx-auto mt-8 max-w-3xl leading-8 text-orange-50">
+
+          By the end of Level 2, students are no longer controlling individual components.
+          They are building complete robotic systems that move, sense, decide and respond.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HARDWARE & SOFTWARE -->
+  <section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+          Tools of Learning
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          Hardware &amp; Software
+        </h2>
+
+      </div>
+
+
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
+
+
+        <article class="section-fade premium-card rounded-[32px] p-8 shadow-card">
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-2xl">
+            🔧
+          </div>
+
+          <h3 class="mt-6 text-2xl font-bold text-brand.ink">
+            Core Hardware
+          </h3>
+
+
+          <div class="mt-7 grid grid-cols-2 gap-3 text-sm text-slate-600 sm:grid-cols-3">
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Arduino Uno
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Motor Driver
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              DC Motors
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Robot Chassis
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              IR Sensors
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Ultrasonic Sensor
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Servo Motor
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Bluetooth Module
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Wheels
+            </span>
+
+            <span class="rounded-xl bg-slate-50 px-4 py-3">
+              Jumper Wires
+            </span>
+
+          </div>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[32px] p-8 shadow-card">
+
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl">
+            💻
+          </div>
+
+          <h3 class="mt-6 text-2xl font-bold text-brand.ink">
+            Programming Platform
+          </h3>
+
+
+          <h4 class="mt-7 text-xl font-bold text-brand.blue">
+            PictoBlox Block Coding
+          </h4>
+
+
+          <p class="mt-4 leading-8 text-slate-600">
+
+            Students use PictoBlox to program motors, process sensor values,
+            create autonomous behaviours and control robots wirelessly.
+
+          </p>
+
+
+          <div class="mt-7 rounded-2xl bg-orange-50 p-5">
+
+            <p class="font-semibold text-brand.ink">
+              Applied Learning
+            </p>
+
+            <p class="mt-2 text-sm leading-7 text-slate-600">
+              Coding is immediately connected to real robot movement and behaviour.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="section-shell bg-white py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">
+          Build Something Real
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          Projects Along the Journey
+        </h2>
+
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+          Every new concept is connected to a practical robotic challenge.
+        </p>
+
+      </div>
+
+
+      <div class="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+
+
+        <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+          <div class="text-4xl">🚗</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.orange">
+            Motion
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Robot Car
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Assemble and program a mobile robotic platform.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+          <div class="text-4xl">🛣️</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+            Autonomous Navigation
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Line Follower Robot
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Use IR sensors and programming logic to follow a track automatically.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+          <div class="text-4xl">🅿️</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.orange">
+            Distance Sensing
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Smart Parking
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Apply ultrasonic sensing to a real-world parking challenge.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+          <div class="text-4xl">🚧</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+            Automation
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Servo Barrier
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Build a sensor-triggered moving barrier system.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+          <div class="text-4xl">📱</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.orange">
+            Wireless Robotics
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Bluetooth Robot
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Control a mobile robot wirelessly from a device.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade premium-card rounded-[30px] border-2 border-blue-100 p-8 shadow-premium">
+
+          <div class="text-4xl">🏙️</div>
+
+          <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+            Integration
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+            Smart City Mini-Project
+          </h3>
+
+          <p class="mt-4 leading-8 text-slate-600">
+            Combine robotic systems into an integrated smart-city challenge.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- COURSE FORMAT -->
+  <section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+          Course Format
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          How the Programme Works
+        </h2>
+
+      </div>
+
+
+      <div class="section-fade mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+
+        <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+
+          <p class="text-2xl font-bold text-brand.orange">
+            12
+          </p>
+
+          <p class="mt-2 text-sm text-slate-600">
+            Sessions
+          </p>
+
+        </div>
+
+
+        <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+
+          <p class="text-2xl font-bold text-brand.orange">
+            60
+          </p>
+
+          <p class="mt-2 text-sm text-slate-600">
+            Minutes
+          </p>
+
+        </div>
+
+
+        <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+
+          <p class="text-lg font-bold text-brand.orange">
+            Arduino
+          </p>
+
+          <p class="mt-2 text-sm text-slate-600">
+            Controller
+          </p>
+
+        </div>
+
+
+        <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+
+          <p class="text-lg font-bold text-brand.orange">
+            PictoBlox
+          </p>
+
+          <p class="mt-2 text-sm text-slate-600">
+            Block Coding
+          </p>
+
+        </div>
+
+
+        <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+
+          <p class="text-lg font-bold text-brand.orange">
+            Project
+          </p>
+
+          <p class="mt-2 text-sm text-slate-600">
+            Based Learning
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="section-fade mt-14">
+
+        <h3 class="text-center text-2xl font-bold text-brand.ink">
+          Every Lesson Moves Students One Step Further
+        </h3>
+
+
+        <div class="mt-8 grid gap-3 md:grid-cols-5">
+
+          <div class="rounded-2xl bg-blue-800 p-6 text-center text-white">
+
+            <p class="text-3xl font-bold">
+              1
+            </p>
+
+            <p class="mt-2 text-sm font-semibold">
+              UNDERSTAND
+            </p>
+
+          </div>
+
+
+          <div class="rounded-2xl bg-cyan-600 p-6 text-center text-white">
+
+            <p class="text-3xl font-bold">
+              2
+            </p>
+
+            <p class="mt-2 text-sm font-semibold">
+              BUILD
+            </p>
+
+          </div>
+
+
+          <div class="rounded-2xl bg-orange-500 p-6 text-center text-white">
+
+            <p class="text-3xl font-bold">
+              3
+            </p>
+
+            <p class="mt-2 text-sm font-semibold">
+              PROGRAM
+            </p>
+
+          </div>
+
+
+          <div class="rounded-2xl bg-violet-600 p-6 text-center text-white">
+
+            <p class="text-3xl font-bold">
+              4
+            </p>
+
+            <p class="mt-2 text-sm font-semibold">
+              TEST
+            </p>
+
+          </div>
+
+
+          <div class="rounded-2xl bg-emerald-600 p-6 text-center text-white">
+
+            <p class="text-3xl font-bold">
+              5
+            </p>
+
+            <p class="mt-2 text-sm font-semibold">
+              IMPROVE
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STUDENT EXPERIENCE -->
+  <section class="section-shell bg-white py-20 sm:py-24">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="section-fade mx-auto max-w-3xl text-center">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.orange">
+          Beyond Components
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+          The Student Experience
+        </h2>
+
+      </div>
+
+
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+
+        <article class="section-fade rounded-[28px] border border-orange-100 bg-orange-50/50 p-8">
+
+          <h3 class="text-xl font-bold text-brand.orange">
+            Build Complete Robots
+          </h3>
+
+          <p class="mt-3 leading-8 text-slate-600">
+            Students progress from individual components to complete mobile robotic systems.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade rounded-[28px] border border-blue-100 bg-blue-50/50 p-8">
+
+          <h3 class="text-xl font-bold text-blue-800">
+            Learn Through Challenges
+          </h3>
+
+          <p class="mt-3 leading-8 text-slate-600">
+            Tracks, obstacles and practical tasks encourage experimentation and improvement.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade rounded-[28px] border border-violet-100 bg-violet-50/50 p-8">
+
+          <h3 class="text-xl font-bold text-violet-700">
+            Debug Real Systems
+          </h3>
+
+          <p class="mt-3 leading-8 text-slate-600">
+            Students diagnose wiring, sensor, logic and movement problems systematically.
+          </p>
+
+        </article>
+
+
+        <article class="section-fade rounded-[28px] border border-emerald-100 bg-emerald-50/50 p-8">
+
+          <h3 class="text-xl font-bold text-emerald-700">
+            Integrate &amp; Showcase
+          </h3>
+
+          <p class="mt-3 leading-8 text-slate-600">
+            The course culminates in integrated robotic projects and a final grand challenge.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- NEXT LEVEL -->
+  <section class="section-shell bg-gradient-to-br from-slate-950 to-blue-950 py-20 text-white">
+
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+
+      <div class="section-fade">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-blue-300">
+          Continue the Journey
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold sm:text-4xl">
+          Next Step: Level 3 — Connected Robotics &amp; IoT
+        </h2>
+
+        <p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+
+          Take robotics beyond standalone machines by connecting devices,
+          exchanging data and building smart IoT-enabled robotic systems.
+
+        </p>
+
+
+        <a
+          href="../index.html#programs"
+          class="mt-8 inline-flex rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/15"
+        >
+          View RoboSphere Learning Pathway →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL CTA -->
+  <section class="relative overflow-hidden bg-blue-700 py-20 sm:py-24">
+
+    <div class="absolute inset-0 bg-gradient-to-br from-orange-600 via-orange-500 to-amber-400"></div>
+
+
+    <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+
+      <div class="section-fade">
+
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-orange-100">
+          Start Building
+        </p>
+
+        <h2 class="mt-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+          Turn Ideas Into Real Robots
+        </h2>
+
+        <p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-orange-50">
+
+          Experience RoboSphere Applied Robotics through a hands-on demo
+          and discover how students progress from coding components
+          to building complete robotic systems.
+
+        </p>
+
+
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+
+          <a
+            href="../index.html#demo"
+            class="rounded-full bg-blue-700 px-8 py-4 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-800"
+          >
+            Book Free Demo
+          </a>
+
+
+          <a
+            href="https://wa.me/919682511412?text=Hello%20RoboSphere%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Applied%20Robotics%20Level%202%20course."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-white/30 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/20"
+          >
+            Talk to RoboSphere
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 py-12 text-slate-300">
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="grid gap-10 md:grid-cols-3">
+
+
+        <div>
+
+          <div class="flex items-center gap-3">
+
+            <img
+              src="../images/logo.png"
+              alt="RoboSphere logo"
+              class="h-10 w-10 object-contain"
+            >
+
+            <div class="text-xl font-bold text-white">
+              RoboSphere
+            </div>
+
+          </div>
+
+
+          <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">
+
+            Robotics, AI, coding, STEM education and school innovation solutions
+            designed to build future-ready learners.
+
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="font-semibold text-white">
+            Explore
+          </h3>
+
+
+          <div class="mt-4 space-y-3 text-sm">
+
+            <a href="../index.html" class="block transition hover:text-white">
+              Home
+            </a>
+
+            <a href="../index.html#programs" class="block transition hover:text-white">
+              Programs
+            </a>
+
+            <a href="../index.html#school-solutions" class="block transition hover:text-white">
+              School Solutions
+            </a>
+
+            <a href="../index.html#demo" class="block transition hover:text-white">
+              Book Free Demo
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div>
+
+          <h3 class="font-semibold text-white">
+            Contact RoboSphere
+          </h3>
+
+
+          <div class="mt-4 space-y-3 text-sm text-slate-400">
+
+            <p>
+              Jammu &amp; Kashmir, India
+            </p>
+
+            <p>
+
+              <a
+                href="https://robosphere.co.in"
+                class="transition hover:text-white"
+              >
+                www.robosphere.co.in
+              </a>
+
+            </p>
+
+            <p>
+
+              WhatsApp:
+
+              <a
+                href="https://wa.me/919682511412"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition hover:text-white"
+              >
+                +91 96825 11412
+              </a>
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="mt-10 border-t border-white/10 pt-7 text-center text-xs text-slate-500">
+        © RoboSphere. Learn. Build. Innovate.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- WHATSAPP -->
+  <a
+    href="https://wa.me/919682511412?text=Hello%20RoboSphere%2C%20I%20would%20like%20to%20know%20more%20about%20Applied%20Robotics%20Level%202."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contact RoboSphere on WhatsApp"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-emerald-600"
+  >
+
+    <span class="text-lg">●</span>
+
+    <span class="hidden sm:inline">
+      WhatsApp Us
+    </span>
+
+  </a>
+
+
+  <!-- SCROLL ANIMATION -->
+  <script>
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+
+        entries.forEach((entry) => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.08
+      }
+    );
+
+
+    document.querySelectorAll('.section-fade').forEach((element) => {
+      observer.observe(element);
+    });
+
+  </script>
+
+
+  <!-- STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "RoboSphere Applied Robotics – Level 2",
+    "description": "A structured 12-lesson hands-on applied robotics programme covering motors, robot cars, line following, ultrasonic sensing, servo systems, Bluetooth control and integrated robotic projects.",
+    "provider": {
+      "@type": "Organization",
+      "name": "RoboSphere",
+      "sameAs": "https://robosphere.co.in"
+    },
+    "url": "https://robosphere.co.in/courses/applied-robotics.html",
+    "educationalLevel": "Intermediate"
+  }
+  </script>
+
+
+</body>
+</html>
