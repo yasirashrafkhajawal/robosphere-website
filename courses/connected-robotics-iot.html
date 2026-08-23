@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="RoboSphere Connected Robotics & IoT Level 3 is a structured 12-lesson hands-on course using ESP32, PictoBlox and Adafruit IO. Students learn Bluetooth, Wi-Fi, IoT dashboards, remote control, automation and smart connected systems."
+  >
+
+  <meta
+    name="keywords"
+    content="ESP32 robotics course, IoT course students, RoboSphere Level 3, robotics course Srinagar, ESP32 PictoBlox, Adafruit IO course, STEM education Kashmir, connected robotics"
+  >
+
+  <meta name="author" content="RoboSphere">
+
+  <link
+    rel="canonical"
+    href="https://robosphere.co.in/courses/connected-robotics-iot.html"
+  >
+
+  <meta
+    property="og:title"
+    content="Connected Robotics & IoT – Level 3 | RoboSphere"
+  >
+
+  <meta
+    property="og:description"
+    content="Move from standalone robots to connected, cloud-enabled and automated IoT systems using ESP32."
+  >
+
+  <meta property="og:type" content="website">
+
+  <meta
+    property="og:url"
+    content="https://robosphere.co.in/courses/connected-robotics-iot.html"
+  >
+
+  <title>Connected Robotics & IoT – Level 3 | RoboSphere</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    window.tailwind = window.tailwind || {};
+
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              orange: '#F97316',
+              green: '#059669',
+              light: '#EFF6FF',
+              gray: '#F8FAFC',
+              ink: '#0F172A'
+            }
+          },
+
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif']
+          },
+
+          boxShadow: {
+            soft: '0 18px 45px rgba(37, 99, 235, 0.10)',
+            card: '0 12px 32px rgba(15, 23, 42, 0.08)',
+            premium: '0 24px 80px rgba(15, 23, 42, 0.14)',
+            float: '0 20px 45px rgba(5, 150, 105, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(37,99,235,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .premium-card {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,0.99),
+          rgba(248,250,252,0.96)
+        );
+
+      border: 1px solid rgba(226,232,240,0.95);
+    }
+
+    .section-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-fade {
+      opacity: 0;
+      transform: translateY(22px);
+
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      box-shadow: 0 15px 35px rgba(37,99,235,0.24);
+    }
+
+    .cta-accent {
+      background: linear-gradient(135deg, #F97316, #FB923C);
+      box-shadow: 0 15px 35px rgba(249,115,22,0.25);
+    }
+
+    .lesson-card {
+      background: rgba(255,255,255,0.99);
+
+      border:
+        1px solid rgba(226,232,240,0.95);
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-5px);
+
+      border-color:
+        rgba(5,150,105,0.30);
+
+      box-shadow:
+        0 18px 45px rgba(15,23,42,0.09);
+    }
+
+  </style>
+
+</head>
+
+
+<body class="bg-white font-sans text-slate-900 antialiased">
+
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
+
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+    <a href="../index.html" class="flex items-center gap-3">
+
+      <img
+        src="../images/logo.png"
+        alt="RoboSphere logo"
+        class="h-12 w-12 object-contain sm:h-14 sm:w-14"
+      >
+
+      <div>
+
+        <div class="text-lg font-bold leading-none text-brand.ink">
+          RoboSphere
+        </div>
+
+        <div class="mt-1 text-[10px] text-slate-500">
+          Building Future Innovators
+        </div>
+
+      </div>
+
+    </a>
+
+
+    <nav class="hidden items-center gap-7 text-sm font-medium text-slate-700 lg:flex">
+
+      <a href="../index.html" class="transition hover:text-brand.blue">
+        Home
+      </a>
+
+      <a href="../index.html#programs" class="transition hover:text-brand.blue">
+        Programs
+      </a>
+
+      <a href="../index.html#school-solutions" class="transition hover:text-brand.blue">
+        School Solutions
+      </a>
+
+      <a href="../index.html#teacher-training" class="transition hover:text-brand.blue">
+        Teacher Training
+      </a>
+
+      <a href="../index.html#projects" class="transition hover:text-brand.blue">
+        Projects
+      </a>
+
+      <a href="../index.html#faq" class="transition hover:text-brand.blue">
+        FAQ
+      </a>
+
+      <a href="../index.html#contact" class="transition hover:text-brand.blue">
+        Contact
+      </a>
+
+    </nav>
+
+
+    <a
+      href="../index.html#demo"
+      class="cta-accent rounded-full px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1"
+    >
+      Book Free Demo
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- HERO -->
+<section class="section-shell hero-grid bg-gradient-to-br from-emerald-50/50 via-white to-blue-50 py-20 sm:py-24 lg:py-28">
+
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
+
+    <div class="section-fade">
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-white px-4 py-2 text-xs font-semibold text-emerald-700 shadow-sm">
+
+        <span>LEVEL 3</span>
+
+        <span class="text-slate-300">•</span>
+
+        <span>CONNECTED ROBOTICS &amp; IoT</span>
+
+      </div>
+
+
+      <h1 class="mt-7 max-w-3xl text-4xl font-extrabold tracking-tight text-brand.ink sm:text-5xl lg:text-6xl">
+
+        Sense. Think.
+        <span class="text-brand.blue">Connect.</span>
+
+        <br>
+
+        Share. Control.
+        <span class="text-emerald-600">Automate.</span>
+
+      </h1>
+
+
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
+
+        Take robotics to the next level with ESP32, wireless communication,
+        cloud dashboards and automation. Build connected systems that sense
+        the world, make smart decisions and respond from anywhere.
+
+      </p>
+
+
+      <div class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+
+        <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+          ✓ 12 Structured Lessons
+        </span>
+
+        <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+          ✓ ESP32 + IoT
+        </span>
+
+        <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+          ✓ Bluetooth &amp; Wi-Fi
+        </span>
+
+        <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+          ✓ Cloud Dashboards
+        </span>
+
+        <span class="rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+          ✓ Hands-on Projects
+        </span>
+
+      </div>
+
+
+      <div class="mt-10 flex flex-wrap gap-4">
+
+        <a
+          href="../index.html#demo"
+          class="cta-primary rounded-full px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1"
+        >
+          Book Free Demo
+        </a>
+
+
+        <a
+          href="#curriculum"
+          class="rounded-full border border-slate-200 bg-white px-7 py-4 text-sm font-semibold text-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-card"
+        >
+          View Curriculum ↓
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="section-fade">
+
+      <div class="premium-card rounded-[36px] p-7 shadow-premium">
+
+        <div class="rounded-[28px] bg-gradient-to-br from-emerald-700 to-emerald-500 p-8 text-white">
+
+          <p class="text-xs font-semibold uppercase tracking-[0.26em] text-emerald-100">
+            Level 3 Focus
+          </p>
+
+
+          <h2 class="mt-4 text-3xl font-bold">
+            From Connected Devices to Intelligent Automation
+          </h2>
+
+
+          <p class="mt-4 leading-7 text-emerald-50">
+
+            Students learn ESP32, wireless communication, cloud dashboards
+            and automation to build real-world IoT solutions.
+
+          </p>
+
+
+          <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+            <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+              <div class="text-2xl">📶</div>
+              <div class="mt-2 text-xs font-semibold">CONNECT</div>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+              <div class="text-2xl">☁️</div>
+              <div class="mt-2 text-xs font-semibold">SHARE</div>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+              <div class="text-2xl">📊</div>
+              <div class="mt-2 text-xs font-semibold">MONITOR</div>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 p-4 text-center backdrop-blur">
+              <div class="text-2xl">⚙️</div>
+              <div class="mt-2 text-xs font-semibold">AUTOMATE</div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="grid gap-4 p-4 pt-7 sm:grid-cols-3">
+
+          <div>
+            <p class="text-2xl font-bold text-brand.ink">12</p>
+            <p class="mt-1 text-xs text-slate-500">Sessions</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-brand.ink">60</p>
+            <p class="mt-1 text-xs text-slate-500">Minutes each</p>
+          </div>
+
+          <div>
+            <p class="text-2xl font-bold text-brand.ink">IoT</p>
+            <p class="mt-1 text-xs text-slate-500">Cloud connected</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LEARNING OUTCOMES -->
+<section class="section-shell bg-white py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-700">
+        What Students Gain
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        Skills for the Connected World
+      </h2>
+
+      <p class="mt-5 text-lg leading-8 text-slate-600">
+        A practical introduction to connected robotics and the Internet of Things using ESP32.
+      </p>
+
+    </div>
+
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">🔲</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">ESP32 Robotics</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Understand ESP32, digital/analog inputs, outputs and robot control.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">📱</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Bluetooth Control</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Control projects wirelessly from a phone and compare Bluetooth with Wi-Fi.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">📶</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Wi-Fi &amp; IoT</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Connect ESP32 to networks and understand device-to-cloud communication.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">☁️</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Cloud Dashboards</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Send sensor data to Adafruit IO and view live values and graphs.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">🌐</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Remote Control</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Send dashboard commands back to ESP32 to control real devices.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">⚙️</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Automation</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Use thresholds and IF/ELSE logic to make systems act automatically.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">🧩</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">System Integration</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Combine multiple sensors, outputs, cloud monitoring and manual override.
+        </p>
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[28px] p-7 shadow-card">
+        <div class="text-3xl">🏆</div>
+        <h3 class="mt-5 text-lg font-bold text-brand.ink">Design Challenge</h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Plan, build, debug and present an original smart IoT solution.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STUDENT JOURNEY -->
+<section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+        The Student Journey
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        From Devices to Smart IoT Systems
+      </h2>
+
+      <p class="mt-5 text-lg leading-8 text-slate-600">
+        Each milestone adds a new capability until students can build connected,
+        monitored and automated solutions.
+      </p>
+
+    </div>
+
+
+    <div class="section-fade mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl">👁️</div>
+        <h3 class="mt-5 font-bold text-emerald-700">SENSE</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Collect information from the real world.
+        </p>
+      </div>
+
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-3xl">🧠</div>
+        <h3 class="mt-5 font-bold text-blue-700">THINK</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Make smart decisions using logic.
+        </p>
+      </div>
+
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cyan-100 text-3xl">📶</div>
+        <h3 class="mt-5 font-bold text-cyan-700">CONNECT</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Connect ESP32 through Wi-Fi and Bluetooth.
+        </p>
+      </div>
+
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-3xl">☁️</div>
+        <h3 class="mt-5 font-bold text-violet-700">SHARE</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Send live information to the cloud.
+        </p>
+      </div>
+
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-3xl">📱</div>
+        <h3 class="mt-5 font-bold text-orange-600">CONTROL</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Control connected devices remotely.
+        </p>
+      </div>
+
+
+      <div class="premium-card rounded-[26px] p-6 text-center shadow-card">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl">⚙️</div>
+        <h3 class="mt-5 font-bold text-green-700">AUTOMATE</h3>
+        <p class="mt-3 text-xs leading-6 text-slate-600">
+          Build systems that act intelligently.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="section-fade mt-10 text-center">
+
+     <p class="text-sm font-semibold text-slate-600">
+  Sense → Think → Connect → Share → Control → Automate
+</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CURRICULUM -->
+<section id="curriculum" class="section-shell bg-white py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-700">
+        Course Curriculum
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        12 Progressive Lessons
+      </h2>
+
+      <p class="mt-5 text-lg leading-8 text-slate-600">
+        Each 60-minute lesson combines concept building with a practical activity.
+      </p>
+
+    </div>
+
+
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 01
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Meet the ESP32!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Discover ESP32, set it up in PictoBlox and run a first output test.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 02
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Sense the World!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Connect a sensor and observe live real-world readings.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 03
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Make Smart Decisions!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Create IF/ELSE logic that reacts to sensor data and thresholds.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 04
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Build Your ESP32 Robot Car
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Combine ESP32 with motors and a motor driver to build a mobile robot.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 05
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Control It with Your Phone!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Understand Bluetooth device control and drive the robot from a phone.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 06
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Connect to Wi-Fi!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Connect ESP32 to a Wi-Fi network and verify that it is online.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 07
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Meet the Internet of Things!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Send your first sensor data to an Adafruit IO cloud feed.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 08
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          See Your Sensors Online!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Create a live temperature and humidity IoT dashboard.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 09
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Control Things from Anywhere!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Send cloud commands back to ESP32 and control a real device.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 10
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Make It Automatic!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Combine sensing, logic and connected monitoring in a smart cooling system.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700">
+          Lesson 11
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Build a Smart IoT System!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Build a Smart Room using multiple inputs, outputs, cloud monitoring and remote override.
+        </p>
+      </article>
+
+
+      <article class="lesson-card section-fade rounded-[26px] p-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand.blue">
+          Lesson 12
+        </p>
+        <h3 class="mt-3 text-xl font-bold text-brand.ink">
+          Grand Challenge!
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Design, build, test and present an original smart IoT solution.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROGRESSION -->
+<section class="section-shell bg-gradient-to-r from-emerald-700 via-emerald-600 to-cyan-600 py-16 text-white">
+
+  <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+
+    <div class="section-fade">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-100">
+        The Key Progression
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold">
+        From Connected to Automated
+      </h2>
+
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          CONNECT
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          SENSE
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          THINK
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          SHARE
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          CONTROL
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-5 font-semibold backdrop-blur">
+          AUTOMATE
+        </div>
+
+      </div>
+
+
+      <p class="mx-auto mt-8 max-w-3xl leading-8 text-emerald-50">
+
+        Students progress from connecting devices to creating systems that
+        sense, think, communicate and act automatically.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HARDWARE & SOFTWARE -->
+<section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+        Tools of Learning
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        Hardware, Software &amp; Cloud
+      </h2>
+
+    </div>
+
+
+    <div class="mt-14 grid gap-8 lg:grid-cols-2">
+
+
+      <!-- HARDWARE -->
+      <article class="section-fade premium-card rounded-[32px] p-8 shadow-card">
+
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">
+          🔧
+        </div>
+
+        <h3 class="mt-6 text-2xl font-bold text-brand.ink">
+          Core Hardware
+        </h3>
+
+
+        <div class="mt-7 grid grid-cols-2 gap-3 text-sm text-slate-600 sm:grid-cols-3">
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">ESP32 DevKit</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">DHT11 / DHT22</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">LDR</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Ultrasonic / PIR</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">LED</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Buzzer</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Servo Motor</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Small Fan / Motor</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Breadboard</span>
+
+          <span class="rounded-xl bg-slate-50 px-4 py-3">Jumper Wires</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- SOFTWARE -->
+      <article class="section-fade premium-card rounded-[32px] p-8 shadow-card">
+
+        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl">
+          ☁️
+        </div>
+
+        <h3 class="mt-6 text-2xl font-bold text-brand.ink">
+          Software &amp; Cloud
+        </h3>
+
+
+        <div class="mt-7 rounded-[24px] border border-blue-100 bg-blue-50 p-6">
+
+          <h4 class="text-xl font-bold text-brand.blue">
+            PictoBlox
+          </h4>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Visual programming environment used to program ESP32, sensors,
+            outputs, wireless control and automation.
+          </p>
+
+        </div>
+
+
+        <div class="mt-5 rounded-[24px] border border-emerald-100 bg-emerald-50 p-6">
+
+          <h4 class="text-xl font-bold text-emerald-700">
+            Adafruit IO
+          </h4>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Cloud service used for feeds, dashboards, charts,
+            live monitoring and remote device control.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section class="section-shell bg-white py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-700">
+        Build Something Connected
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        Projects Along the Journey
+      </h2>
+
+      <p class="mt-5 text-lg leading-8 text-slate-600">
+        Students apply connectivity, sensing and cloud concepts through real working systems.
+      </p>
+
+    </div>
+
+
+    <div class="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+
+
+      <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+        <div class="text-4xl">🚗</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+          ESP32 Robotics
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          ESP32 Robot Car
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Combine ESP32 with motors and a motor driver to build a connected mobile robot.
+        </p>
+
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+        <div class="text-4xl">📱</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+          Bluetooth
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          Phone-Controlled Robot
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Send wireless commands from a phone to control the robot.
+        </p>
+
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+        <div class="text-4xl">📊</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+          Cloud Monitoring
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          Live Sensor Dashboard
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Send temperature and humidity data to Adafruit IO and visualize it online.
+        </p>
+
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+        <div class="text-4xl">🌬️</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+          Automation
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          Smart Cooling System
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Use sensor thresholds to automate cooling while monitoring data online.
+        </p>
+
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[30px] border-2 border-emerald-100 p-8 shadow-premium">
+
+        <div class="text-4xl">🏠</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand.blue">
+          Integration
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          Smart Room
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Combine multiple inputs, outputs, automation, cloud monitoring and remote override.
+        </p>
+
+      </article>
+
+
+      <article class="section-fade premium-card rounded-[30px] p-8 shadow-card">
+
+        <div class="text-4xl">🏆</div>
+
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+          Grand Challenge
+        </p>
+
+        <h3 class="mt-3 text-2xl font-bold text-brand.ink">
+          Original IoT Solution
+        </h3>
+
+        <p class="mt-4 leading-8 text-slate-600">
+          Teams identify a real-world problem and design, build, test and present their own smart solution.
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COURSE FORMAT -->
+<section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+        Course Format
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        How the Programme Works
+      </h2>
+
+    </div>
+
+
+    <div class="section-fade mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-2xl font-bold text-emerald-700">12</p>
+        <p class="mt-2 text-sm text-slate-600">Sessions</p>
+      </div>
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-2xl font-bold text-emerald-700">60</p>
+        <p class="mt-2 text-sm text-slate-600">Minutes</p>
+      </div>
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-lg font-bold text-emerald-700">ESP32</p>
+        <p class="mt-2 text-sm text-slate-600">Controller</p>
+      </div>
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-lg font-bold text-emerald-700">PictoBlox</p>
+        <p class="mt-2 text-sm text-slate-600">Programming</p>
+      </div>
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-lg font-bold text-emerald-700">Adafruit IO</p>
+        <p class="mt-2 text-sm text-slate-600">Cloud</p>
+      </div>
+
+      <div class="premium-card rounded-2xl p-5 text-center shadow-card">
+        <p class="text-lg font-bold text-emerald-700">Projects</p>
+        <p class="mt-2 text-sm text-slate-600">Hands-on</p>
+      </div>
+
+    </div>
+
+
+    <div class="section-fade mt-14">
+
+      <h3 class="text-center text-2xl font-bold text-brand.ink">
+        Build Systems Step by Step
+      </h3>
+
+
+      <div class="mt-8 grid gap-3 md:grid-cols-5">
+
+        <div class="rounded-2xl bg-blue-800 p-6 text-center text-white">
+          <p class="text-3xl font-bold">1</p>
+          <p class="mt-2 text-sm font-semibold">UNDERSTAND</p>
+        </div>
+
+        <div class="rounded-2xl bg-cyan-600 p-6 text-center text-white">
+          <p class="text-3xl font-bold">2</p>
+          <p class="mt-2 text-sm font-semibold">BUILD</p>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-600 p-6 text-center text-white">
+          <p class="text-3xl font-bold">3</p>
+          <p class="mt-2 text-sm font-semibold">CONNECT</p>
+        </div>
+
+        <div class="rounded-2xl bg-violet-600 p-6 text-center text-white">
+          <p class="text-3xl font-bold">4</p>
+          <p class="mt-2 text-sm font-semibold">TEST</p>
+        </div>
+
+        <div class="rounded-2xl bg-orange-500 p-6 text-center text-white">
+          <p class="text-3xl font-bold">5</p>
+          <p class="mt-2 text-sm font-semibold">AUTOMATE</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WHY THIS LEVEL -->
+<section class="section-shell bg-white py-20 sm:py-24">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="section-fade mx-auto max-w-3xl text-center">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-emerald-700">
+        Beyond Robotics
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        Why This Level Matters
+      </h2>
+
+    </div>
+
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      <article class="section-fade rounded-[28px] border border-blue-100 bg-blue-50/50 p-8">
+        <h3 class="text-xl font-bold text-blue-800">
+          Clear Progression
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          Builds directly on earlier robotics skills and moves learners into ESP32, connectivity and IoT.
+        </p>
+      </article>
+
+
+      <article class="section-fade rounded-[28px] border border-emerald-100 bg-emerald-50/50 p-8">
+        <h3 class="text-xl font-bold text-emerald-700">
+          Project-Based Learning
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          Every lesson includes a practical activity, culminating in an integrated smart-system project.
+        </p>
+      </article>
+
+
+      <article class="section-fade rounded-[28px] border border-orange-100 bg-orange-50/50 p-8">
+        <h3 class="text-xl font-bold text-brand.orange">
+          Modern Skills
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          Introduces wireless control, Wi-Fi, cloud dashboards, automation and engineering design.
+        </p>
+      </article>
+
+
+      <article class="section-fade rounded-[28px] border border-violet-100 bg-violet-50/50 p-8">
+        <h3 class="text-xl font-bold text-violet-700">
+          Visual Coding First
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          PictoBlox keeps the focus on systems thinking before advanced text-based programming.
+        </p>
+      </article>
+
+
+      <article class="section-fade rounded-[28px] border border-cyan-100 bg-cyan-50/50 p-8">
+        <h3 class="text-xl font-bold text-cyan-700">
+          Reusable Hardware
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          ESP32 and common sensors and actuators support many future projects and higher-level courses.
+        </p>
+      </article>
+
+
+      <article class="section-fade rounded-[28px] border border-green-100 bg-green-50/50 p-8">
+        <h3 class="text-xl font-bold text-green-700">
+          Problem Solving
+        </h3>
+        <p class="mt-3 leading-8 text-slate-600">
+          Students finish by designing and explaining a solution to a real-world problem.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WHO IS IT FOR -->
+<section class="section-shell bg-brand.gray py-20 sm:py-24">
+
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+
+    <div class="section-fade">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-brand.blue">
+        Recommended Progression
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-brand.ink sm:text-4xl">
+        Who Is Level 3 For?
+      </h2>
+
+      <p class="mt-6 text-lg leading-8 text-slate-600">
+
+        Connected Robotics &amp; IoT is designed for learners who have already
+        developed basic robotics skills and are ready to move into connected
+        devices, cloud systems and automation.
+
+      </p>
+
+      <p class="mt-5 leading-8 text-slate-600">
+
+        It is suitable after RoboSphere Applied Robotics – Level 2
+        or an equivalent robotics foundation.
+
+      </p>
+
+    </div>
+
+
+    <div class="section-fade premium-card rounded-[32px] p-8 shadow-premium">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700">
+        Flexible Implementation
+      </p>
+
+      <ul class="mt-6 space-y-4 text-slate-600">
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>12 lessons × 60 minutes</span>
+        </li>
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>Small-team hands-on format</span>
+        </li>
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>In-school robotics course</span>
+        </li>
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>Robotics club module</span>
+        </li>
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>Structured lab programme</span>
+        </li>
+
+        <li class="flex gap-3">
+          <span class="font-bold text-emerald-600">✓</span>
+          <span>Grand Challenge and project showcase</span>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- NEXT LEVEL -->
+<section class="section-shell bg-gradient-to-br from-slate-950 to-blue-950 py-20 text-white">
+
+  <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+
+    <div class="section-fade">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-blue-300">
+        Continue the Journey
+      </p>
+
+      <h2 class="mt-4 text-3xl font-bold sm:text-4xl">
+        Next Step: Level 4 — Advanced Robotics
+      </h2>
+
+      <p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+
+        The next stage of the RoboSphere pathway will move students toward
+        more sophisticated autonomous, intelligent and engineering-focused robotic systems.
+
+      </p>
+
+
+      <div class="mt-8 inline-flex rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-semibold text-white/80">
+        Level 4 — Coming Soon
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="relative overflow-hidden bg-blue-700 py-20 sm:py-24">
+
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-700 via-cyan-600 to-emerald-600"></div>
+
+
+  <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+
+    <div class="section-fade">
+
+      <p class="text-sm font-semibold uppercase tracking-[0.28em] text-blue-100">
+        Start Building Smart Solutions
+      </p>
+
+
+      <h2 class="mt-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+        Build. Connect. Automate. The Future Is Now.
+      </h2>
+
+
+      <p class="mx-auto mt-6 max-w-3xl text-lg leading-8 text-white/90">
+
+        Experience RoboSphere Connected Robotics &amp; IoT through a hands-on
+        demo and discover how students move from robotics into smart,
+        cloud-connected systems.
+
+      </p>
+
+
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+
+        <a
+          href="../index.html#demo"
+          class="rounded-full bg-white px-8 py-4 text-sm font-semibold text-brand.blue shadow-lg transition duration-300 hover:-translate-y-1"
+        >
+          Book Free Demo
+        </a>
+
+
+        <a
+          href="https://wa.me/919682511412?text=Hello%20RoboSphere%2C%20I%20would%20like%20to%20know%20more%20about%20Connected%20Robotics%20and%20IoT%20Level%203."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-white/30 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/20"
+        >
+          Talk to RoboSphere
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 py-12 text-slate-300">
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="grid gap-10 md:grid-cols-3">
+
+
+      <div>
+
+        <div class="flex items-center gap-3">
+
+          <img
+            src="../images/logo.png"
+            alt="RoboSphere logo"
+            class="h-10 w-10 object-contain"
+          >
+
+          <div class="text-xl font-bold text-white">
+            RoboSphere
+          </div>
+
+        </div>
+
+
+        <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">
+
+          Robotics, AI, coding, STEM education and school innovation
+          solutions designed to build future-ready learners.
+
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h3 class="font-semibold text-white">
+          Explore
+        </h3>
+
+
+        <div class="mt-4 space-y-3 text-sm">
+
+          <a href="../index.html" class="block transition hover:text-white">
+            Home
+          </a>
+
+          <a href="../index.html#programs" class="block transition hover:text-white">
+            Programs
+          </a>
+
+          <a href="../index.html#school-solutions" class="block transition hover:text-white">
+            School Solutions
+          </a>
+
+          <a href="../index.html#demo" class="block transition hover:text-white">
+            Book Free Demo
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <h3 class="font-semibold text-white">
+          Contact RoboSphere
+        </h3>
+
+
+        <div class="mt-4 space-y-3 text-sm text-slate-400">
+
+          <p>
+            Jammu &amp; Kashmir, India
+          </p>
+
+
+          <p>
+
+            <a
+              href="https://robosphere.co.in"
+              class="transition hover:text-white"
+            >
+              www.robosphere.co.in
+            </a>
+
+          </p>
+
+
+          <p>
+
+            WhatsApp:
+
+            <a
+              href="https://wa.me/919682511412"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition hover:text-white"
+            >
+              +91 96825 11412
+            </a>
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="mt-10 border-t border-white/10 pt-7 text-center text-xs text-slate-500">
+      © RoboSphere. Learn. Build. Innovate.
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+<a
+  href="https://wa.me/919682511412?text=Hello%20RoboSphere%2C%20I%20would%20like%20to%20know%20more%20about%20Connected%20Robotics%20and%20IoT%20Level%203."
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contact RoboSphere on WhatsApp"
+  class="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-emerald-600"
+>
+
+  <span class="text-lg">●</span>
+
+  <span class="hidden sm:inline">
+    WhatsApp Us
+  </span>
+
+</a>
+
+
+<!-- SCROLL ANIMATION -->
+<script>
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.08
+    }
+  );
+
+
+  document.querySelectorAll('.section-fade').forEach((element) => {
+    observer.observe(element);
+  });
+
+</script>
+
+
+<!-- STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "RoboSphere Connected Robotics & IoT – Level 3",
+  "description": "A structured 12-lesson hands-on connected robotics and IoT programme using ESP32, PictoBlox and Adafruit IO. Students learn sensing, Bluetooth, Wi-Fi, cloud dashboards, remote control, automation and integrated smart systems.",
+  "provider": {
+    "@type": "Organization",
+    "name": "RoboSphere",
+    "sameAs": "https://robosphere.co.in"
+  },
+  "url": "https://robosphere.co.in/courses/connected-robotics-iot.html",
+  "educationalLevel": "Intermediate"
+}
+</script>
+
+
+</body>
+</html>
